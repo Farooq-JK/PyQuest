@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CodeQuest AI{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Welcome, {{ user.username }}</p>
+    <h1>Your quests</h1>
+  </div>
+  <div class="stats">
+    <span>{{ profile.total_xp }} XP</span>
+    <span>{{ profile.skill_level|title }}</span>
+    <span>Level {{ profile.current_level }}</span>
+  </div>
+</section>
+<section class="cards">
+  {% for level in levels %}
+    <article class="card">
+      <p class="badge-label">Difficulty {{ level.difficulty }}</p>
+      <h2>{{ level.title }}</h2>
+      <p>{{ level.description }}</p>
+      <p class="muted">{{ level.expected_concepts }}</p>
+      {% if level.id in completed_ids %}<p class="complete">Completed</p>{% endif %}
+      <a class="button primary" href="{% url 'level_page' level.id %}">Open level</a>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

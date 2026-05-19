@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ level.title }} | CodeQuest AI{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.49.0/min/vs/loader.min.js"></script>
+{% endblock %}
+{% block content %}
+<section class="game-header">
+  <div>
+    <p class="eyebrow">Quest {{ level.difficulty }}</p>
+    <h1>{{ level.title }}</h1>
+    <p>{{ level.objective }}</p>
+  </div>
+  <a class="button secondary" href="{% url 'dashboard' %}">Back to dashboard</a>
+</section>
+<section class="game-layout">
+  <div class="game-panel">
+    <div id="game-canvas" class="game-canvas"></div>
+  </div>
+  <aside class="editor-panel">
+    <div id="editor" class="editor"></div>
+    <div class="command-row">
+      <button id="run-code" class="button primary">Run Code</button>
+      <button id="hint-code" class="button secondary">AI Hint</button>
+    </div>
+    <div id="feedback" class="feedback">Use commands like move_right() and move_down().</div>
+  </aside>
+</section>
+{{ level.grid_json|json_script:"level-grid" }}
+<script>
+  window.CODEQUEST_LEVEL_ID = {{ level.id }};
+  window.CODEQUEST_INITIAL_CODE = "move_right()\nmove_right()\n";
+</script>
+<script src="{% static 'js/game.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CodeQuest AI{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'landing' %}">CodeQuest AI</a>
+    <nav>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'progress' %}">Progress</a>
+        <a href="{% url 'tutor_page' %}">AI Tutor</a>
+        {% if user.is_staff %}<a href="{% url 'teacher_view' %}">Teacher</a>{% endif %}
+        <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+        <a class="nav-button" href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% if messages %}
+      <section class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</section>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

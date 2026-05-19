@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Progress | CodeQuest AI{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div><p class="eyebrow">Learning analytics</p><h1>Progress</h1></div>
+  <div class="stats"><span>{{ user.profile.total_xp }} XP</span><span>{{ success_count }} completed</span></div>
+</section>
+<section class="split">
+  <article class="panel">
+    <h2>Badges</h2>
+    <div class="badge-list">
+      {% for user_badge in badges %}
+        <span>{{ user_badge.badge.icon }} {{ user_badge.badge.name }}</span>
+      {% empty %}
+        <p class="muted">Complete a level to earn your first badge.</p>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="panel">
+    <h2>Recent attempts</h2>
+    <table>
+      <thead><tr><th>Level</th><th>Result</th><th>Commands</th><th>Time</th></tr></thead>
+      <tbody>
+        {% for attempt in attempts %}
+          <tr><td>{{ attempt.level.title }}</td><td>{{ attempt.success|yesno:"Success,Try again" }}</td><td>{{ attempt.command_count }}</td><td>{{ attempt.created_at|date:"M d H:i" }}</td></tr>
+        {% empty %}
+          <tr><td colspan="4">No attempts yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+{% endblock %}

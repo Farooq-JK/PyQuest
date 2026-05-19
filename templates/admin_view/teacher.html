@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Teacher View | CodeQuest AI{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div><p class="eyebrow">Admin overview</p><h1>Teacher view</h1></div>
+  <a class="button secondary" href="/admin/learning/level/">Create or edit levels</a>
+</section>
+<section class="panel">
+  <table>
+    <thead><tr><th>Level</th><th>Difficulty</th><th>Attempts</th><th>Successes</th><th>Active</th></tr></thead>
+    <tbody>
+      {% for level in levels %}
+        <tr><td>{{ level.title }}</td><td>{{ level.difficulty }}</td><td>{{ level.attempts_count }}</td><td>{{ level.successes_count }}</td><td>{{ level.is_active }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

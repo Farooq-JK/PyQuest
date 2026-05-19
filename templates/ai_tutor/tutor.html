@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}AI Tutor | CodeQuest AI{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div><p class="eyebrow">Adaptive support</p><h1>AI Tutor</h1></div>
+</section>
+<section class="panel">
+  <h2>Recent hints</h2>
+  {% for hint in hints %}
+    <article class="hint-log"><strong>{{ hint.level.title }}</strong><p>{{ hint.response }}</p><small>{{ hint.created_at|date:"M d H:i" }}</small></article>
+  {% empty %}
+    <p class="muted">Open a level and click AI Hint to start building a hint history.</p>
+  {% endfor %}
+</section>
+{% endblock %}
